@@ -1,0 +1,238 @@
+{
+  "Random Forest + genético": {
+    "accuracy": 0.7242937853107345,
+    "accuracy_2_clases": 0.8338983050847457,
+    "recall_abandono": 0.7464788732394366,
+    "precision_abandono": 0.7386759581881533,
+    "f1_macro": 0.66559850203469,
+    "umbral_abandono": 0.34,
+    "cumple_politica": false,
+    "hiperparametros": {
+      "n_estimators": 200,
+      "max_depth": 14,
+      "min_samples_leaf": 1
+    },
+    "reporte_por_clase": [
+      {
+        "clase": "Abandono",
+        "alumnos_reales": 284,
+        "recall": 0.7464788732394366,
+        "precision": 0.7386759581881533,
+        "f1": 0.7425569176882661
+      },
+      {
+        "clase": "Matrícula continua",
+        "alumnos_reales": 159,
+        "recall": 0.44654088050314467,
+        "precision": 0.4152046783625731,
+        "f1": 0.4303030303030303
+      },
+      {
+        "clase": "Graduación",
+        "alumnos_reales": 442,
+        "recall": 0.8099547511312217,
+        "precision": 0.8384074941451991,
+        "f1": 0.8239355581127733
+      }
+    ],
+    "matriz_confusion": [
+      {
+        "real": "Abandono",
+        "Abandono": 212,
+        "Matrícula continua": 39,
+        "Graduación": 33
+      },
+      {
+        "real": "Matrícula continua",
+        "Abandono": 52,
+        "Matrícula continua": 71,
+        "Graduación": 36
+      },
+      {
+        "real": "Graduación",
+        "Abandono": 23,
+        "Matrícula continua": 61,
+        "Graduación": 358
+      }
+    ],
+    "importancia_variables": [
+      {
+        "variable": "tasa_aprobacion_1s",
+        "importancia": 0.07796000004078818
+      },
+      {
+        "variable": "aprobadas_1s",
+        "importancia": 0.02065045348135306
+      },
+      {
+        "variable": "pagos_al_dia",
+        "importancia": 0.020619985234360084
+      },
+      {
+        "variable": "nota_1s",
+        "importancia": 0.013531698612408726
+      },
+      {
+        "variable": "riesgo_economico",
+        "importancia": 0.010141480581996664
+      },
+      {
+        "variable": "becado",
+        "importancia": 0.00848794140569853
+      },
+      {
+        "variable": "tasa_evaluacion_1s",
+        "importancia": 0.008159848447347583
+      },
+      {
+        "variable": "edad_ingreso",
+        "importancia": 0.004766473334554466
+      },
+      {
+        "variable": "ocupacion_padre",
+        "importancia": 0.0044921130632980645
+      },
+      {
+        "variable": "formacion_previa",
+        "importancia": 0.004411983469022274
+      }
+    ],
+    "fuga_temporal": [
+      {
+        "modelo": "Temprano (matrícula + 1er semestre) — el que se usa",
+        "recall_abandono": 0.7464788732394366,
+        "accuracy_2_clases": 0.8338983050847457,
+        "f1_macro": 0.66559850203469,
+        "precision_abandono": 0.7386759581881533,
+        "accuracy": 0.7242937853107345
+      },
+      {
+        "modelo": "Con 2º semestre (fuga temporal) — solo comparación",
+        "recall_abandono": 0.795774647887324,
+        "accuracy_2_clases": 0.8610169491525423,
+        "f1_macro": 0.7137934191529712,
+        "precision_abandono": 0.7766323024054983,
+        "accuracy": 0.7615819209039548
+      }
+    ],
+    "archivo": "/var/www/webserver/Desercion_estudiantil/modelos/alternativas/Random_Forest_mas_genético.joblib"
+  },
+  "SVM + genético": {
+    "accuracy": 0.727683615819209,
+    "accuracy_2_clases": 0.848587570621469,
+    "recall_abandono": 0.7429577464788732,
+    "precision_abandono": 0.7757352941176471,
+    "f1_macro": 0.6534472894153699,
+    "umbral_abandono": 0.38,
+    "cumple_politica": false,
+    "hiperparametros": {
+      "kernel": "rbf",
+      "C": 10,
+      "gamma": "auto"
+    },
+    "reporte_por_clase": [
+      {
+        "clase": "Abandono",
+        "alumnos_reales": 284,
+        "recall": 0.7429577464788732,
+        "precision": 0.7757352941176471,
+        "f1": 0.7589928057553957
+      },
+      {
+        "clase": "Matrícula continua",
+        "alumnos_reales": 159,
+        "recall": 0.3522012578616352,
+        "precision": 0.42105263157894735,
+        "f1": 0.3835616438356164
+      },
+      {
+        "clase": "Graduación",
+        "alumnos_reales": 442,
+        "recall": 0.8529411764705882,
+        "precision": 0.7854166666666667,
+        "f1": 0.8177874186550976
+      }
+    ],
+    "matriz_confusion": [
+      {
+        "real": "Abandono",
+        "Abandono": 211,
+        "Matrícula continua": 32,
+        "Graduación": 41
+      },
+      {
+        "real": "Matrícula continua",
+        "Abandono": 41,
+        "Matrícula continua": 56,
+        "Graduación": 62
+      },
+      {
+        "real": "Graduación",
+        "Abandono": 20,
+        "Matrícula continua": 45,
+        "Graduación": 377
+      }
+    ],
+    "importancia_variables": [
+      {
+        "variable": "aprobadas_1s",
+        "importancia": 0.10889289195509329
+      },
+      {
+        "variable": "tasa_aprobacion_1s",
+        "importancia": 0.0982647522000589
+      },
+      {
+        "variable": "nota_1s",
+        "importancia": 0.04043929780719313
+      },
+      {
+        "variable": "pagos_al_dia",
+        "importancia": 0.032303886992913755
+      },
+      {
+        "variable": "carrera",
+        "importancia": 0.02459119436536763
+      },
+      {
+        "variable": "evaluaciones_1s",
+        "importancia": 0.018053729337002465
+      },
+      {
+        "variable": "convalidadas_1s",
+        "importancia": 0.013952761875998476
+      },
+      {
+        "variable": "formacion_previa",
+        "importancia": 0.012751986877686038
+      },
+      {
+        "variable": "riesgo_economico",
+        "importancia": 0.011008103420160098
+      },
+      {
+        "variable": "ocupacion_padre",
+        "importancia": 0.010283392655072433
+      }
+    ],
+    "fuga_temporal": [
+      {
+        "modelo": "Temprano (matrícula + 1er semestre) — el que se usa",
+        "recall_abandono": 0.7429577464788732,
+        "accuracy_2_clases": 0.848587570621469,
+        "f1_macro": 0.6534472894153699,
+        "precision_abandono": 0.7757352941176471,
+        "accuracy": 0.727683615819209
+      },
+      {
+        "modelo": "Con 2º semestre (fuga temporal) — solo comparación",
+        "recall_abandono": 0.7922535211267606,
+        "accuracy_2_clases": 0.8610169491525423,
+        "f1_macro": 0.7012328815209402,
+        "precision_abandono": 0.7785467128027682,
+        "accuracy": 0.768361581920904
+      }
+    ],
+    "archivo": "/var/www/webserver/Desercion_estudiantil/modelos/alternativas/SVM_mas_genético.joblib"
+  }
+}

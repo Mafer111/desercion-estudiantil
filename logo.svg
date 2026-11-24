@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="46" viewBox="0 0 240 46">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e2f8f"/>
+      <stop offset="1" stop-color="#4f6bf0"/>
+    </linearGradient>
+  </defs>
+  <!-- Birrete sobre un escudo: educación + seguimiento del riesgo -->
+  <rect x="2" y="4" width="38" height="38" rx="11" fill="url(#g)"/>
+  <path d="M21 13 L33 19 L21 25 L9 19 Z" fill="#fff"/>
+  <path d="M14 22 V28 C14 31 28 31 28 28 V22 L21 25.5 Z" fill="#fff" opacity=".85"/>
+  <circle cx="33" cy="19" r="1.6" fill="#14b8a6"/>
+  <path d="M33 19 V27" stroke="#14b8a6" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="50" y="22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#1f2a4d">Riesgo Académico</text>
+  <text x="50" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" letter-spacing="2" fill="#14b8a6">MACHINE LEARNING</text>
+</svg>

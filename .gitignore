@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/streamlit.log
+data/raw/*.csv
+data/clean/
+data/resultados/*.xlsx
+data/resultados/*.html
+data/resultados/resumen.json
+data/resultados/graficos/*.png
+modelos/*.joblib

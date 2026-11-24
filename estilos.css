@@ -1,0 +1,232 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════
+   Estilo del sistema · Riesgo académico
+   Estructura de Magnific (fondo gris claro, menú y contenido como bloques blancos redondeados, menú
+   sobrio con íconos de línea, cabecera centrada, tarjetas tipo "mosaico") + elementos de Argon
+   (íconos en cuadros con degradado, índigo como color de marca, sombras suaves, gráficos con curvas).
+   Paleta elegante y viva de riesgo estudiantil (la misma de COLORES en app.py):
+     marca      #4f46e5 → #3730a3   índigo vivo
+     acento     #0ea5e9             celeste
+     abandono   #f2643d             naranja coral (abandono / riesgo alto)
+     continua   #f5b301             dorado        (matrícula continua / riesgo medio)
+     graduación #0ea5e9             celeste       (graduación / riesgo bajo)
+   Streamlit no usa Tailwind: este CSS reproduce ese aspecto.
+   ═══════════════════════════════════════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── 1. Letra y fondo: gris muy claro detrás de dos bloques blancos (menú y contenido) ───────── */
+html, body, [class*="st-"], .stMarkdown, button, input, textarea, select { font-family: 'Inter', sans-serif !important; }
+/* Los íconos usan su propia fuente; sin esto se ve el nombre del ícono como texto. */
+[data-testid="stIconMaterial"], .material-symbols-rounded,
+[data-testid="stAlertDynamicIcon"], [data-testid="stAlertDynamicIcon"] * { font-family: 'Material Symbols Rounded' !important; }
+
+[data-testid="stAppViewContainer"], [data-testid="stMain"] { background: #f3f5fc !important; }
+[data-testid="stHeader"] { background: transparent; }
+/* El contenido va directo sobre el fondo gris (sin bloque ni líneas): así la separación con el menú es pareja. */
+.block-container { padding: 1.6rem 2.2rem 3rem 1.8rem !important; max-width: none !important; }
+[data-testid="stHorizontalBlock"] { gap: 1.25rem !important; }          /* espacio entre columnas */
+[data-testid="stVerticalBlock"] { gap: 1.1rem; }                          /* espacio entre filas */
+
+/* ── 2. Menú lateral: bloque blanco, íconos de línea en gris oscuro, opción activa en pastilla ── */
+[data-testid="stSidebar"] { background: #f3f5fc !important; box-shadow: none; border-right: none;
+                            width: 270px !important; min-width: 270px !important; }
+/* Tarjeta blanca flotante, separada del contenido por el fondo gris (sin líneas). */
+[data-testid="stSidebarContent"] { background: #fff; margin: 1rem 0 1rem 1rem; border-radius: 1.4rem; height: calc(100vh - 2rem);
+                                   box-shadow: 0 8px 24px rgba(55,48,163,.05); }
+[data-testid="stSidebarHeader"] { padding: 1.3rem 1.1rem .9rem; margin-bottom: .4rem; }
+[data-testid="stSidebarHeader"] img, [data-testid="stLogo"] { height: 44px !important; max-width: 230px; }
+
+[data-testid="stSidebarNavLink"] { padding: .5rem .8rem !important; margin: .15rem .8rem !important; border-radius: .7rem !important;
+                                   min-height: 2.75rem; align-items: center; transition: background .15s; }
+[data-testid="stSidebarNavLink"]:hover { background: #f4f5f7 !important; }
+[data-testid="stSidebarNavLink"] span { color: #27272a !important; font-weight: 500 !important; font-size: .94rem !important; }
+[data-testid="stSidebarNavLink"] [data-testid="stIconMaterial"] { font-size: 1.35rem !important; color: #3f3f46 !important; margin-right: .5rem; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: linear-gradient(120deg, #4f46e5, #7c3aed) !important;
+                                                        box-shadow: 0 8px 18px rgba(79,70,229,.30); }
+[data-testid="stSidebarNavLink"][aria-current="page"] span,
+[data-testid="stSidebarNavLink"][aria-current="page"] [data-testid="stIconMaterial"] { color: #fff !important; font-weight: 600 !important; }
+
+.perfil { display: flex; align-items: center; gap: .7rem; padding: .7rem; background: #f4f5f7; border-radius: .9rem; margin: .4rem 0 .6rem; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #818cf8, #3730a3); color: #fff;
+          display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .85rem; flex-shrink: 0; }
+.perfil-nombre { font-weight: 600; font-size: .88rem; color: #18181b; }
+.perfil-rol { font-size: .74rem; color: #71717a; text-transform: capitalize; }
+
+/* ── 3. Cabecera centrada con círculos del semáforo a los lados (en lugar de las fotos de Magnific) ─ */
+.cabecera { text-align: center; border-radius: 1.3rem; padding: 2rem 1.5rem; margin-bottom: .4rem;
+            box-shadow: 0 14px 34px rgba(79,70,229,.28);
+            background:
+              radial-gradient(circle at 6% 25%, rgba(255,255,255,.18) 0 58px, transparent 59px),
+              radial-gradient(circle at 12% 88%, rgba(255,255,255,.12) 0 40px, transparent 41px),
+              radial-gradient(circle at 94% 20%, rgba(255,255,255,.16) 0 52px, transparent 53px),
+              radial-gradient(circle at 88% 90%, rgba(255,255,255,.10) 0 44px, transparent 45px),
+              linear-gradient(120deg, #4f46e5 0%, #7c3aed 55%, #0ea5e9 100%); }
+.cabecera h1 { color: #fff !important; font-size: 2.1rem !important; font-weight: 700 !important; letter-spacing: -.02em;
+               margin: 0 !important; padding: 0 !important; line-height: 1.25 !important; text-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.cabecera p { color: rgba(255,255,255,.88); margin: .5rem auto 0; font-size: 1rem; max-width: 640px; }
+.accion-nota { font-size: .72rem; color: #71717a; text-align: center; margin-top: .35rem; }
+
+/* ── 4. Tarjetas KPI: ícono a la izquierda y texto alineado ARRIBA, igual en todas ───────────── */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin: .3rem 0 .4rem; }
+.tarjeta { background: #fff; border: 1px solid #eceef3; border-radius: 1.1rem; padding: 1.1rem 1.15rem; display: flex;
+           align-items: flex-start; gap: .9rem; box-shadow: 0 8px 24px rgba(55,48,163,.05); transition: transform .15s; }
+.tarjeta:hover { transform: translateY(-2px); }
+.t-icono { width: 46px; height: 46px; border-radius: .8rem; display: flex; align-items: center; justify-content: center;
+           flex-shrink: 0; color: #fff; font-size: 1.3rem; box-shadow: 0 8px 16px rgba(55,48,163,.18); }
+.t-icono svg { width: 22px; height: 22px; }
+.t-cuerpo { flex: 1; min-width: 0; }
+.t-titulo { font-size: .88rem; font-weight: 600; color: #18181b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-titulo small { display: block; font-size: .72rem; font-weight: 400; color: #8b8b94; margin-top: .05rem;
+                  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-valor { font-size: 1.6rem; font-weight: 700; color: #18181b; line-height: 1.2; margin-top: .45rem; white-space: nowrap; letter-spacing: -.02em; }
+.t-valor span { font-size: .8rem; font-weight: 500; color: #71717a; margin-left: .25rem; }
+.t-detalle { font-size: .74rem; color: #71717a; margin-top: .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-detalle .chip { color: #4f46e5; font-weight: 600; margin-right: .3rem; }
+
+/* ── 5. Paneles (gráficos y tablas): blancos con borde fino y sombra suave de Argon ──────────── */
+[class*="st-key-panel_"] { background: #fff !important; border: 1px solid #eceef3 !important; border-radius: 1.1rem !important;
+                          box-shadow: 0 8px 24px rgba(55,48,163,.05); padding: 1.3rem 1.4rem !important; }
+.panel-titulo { font-weight: 600; color: #18181b; font-size: 1rem; margin-bottom: .15rem; }
+.panel-sub { font-size: .8rem; color: #71717a; margin-bottom: .6rem; }
+.vacio { text-align: center; padding: 3rem 1rem; color: #71717a; }
+.vacio .vacio-icono { font-size: 2.6rem; }
+.vacio b { display: block; color: #18181b; font-size: 1.05rem; margin: .4rem 0 .2rem; }
+
+/* ── 6. Pestañas, botones y etiquetas ────────────────────────────────────────────────────────── */
+[data-baseweb="tab-list"] { background: #e7eaf0; border-radius: .9rem; padding: .3rem; gap: .3rem; width: fit-content; }
+[data-baseweb="tab"] { border-radius: .7rem !important; padding: .4rem 1rem !important; }
+[data-baseweb="tab"] p { font-weight: 500; color: #52525b; }
+[data-baseweb="tab"][aria-selected="true"] { background: #fff !important; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+[data-baseweb="tab"][aria-selected="true"] p { color: #18181b; font-weight: 600; }
+[data-baseweb="tab-highlight"], [data-baseweb="tab-border"] { display: none; }
+
+.stButton > button[kind="primary"], [data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(120deg, #4f46e5, #7c3aed); border: none; border-radius: 999px; font-weight: 600;
+    padding: .6rem 1.3rem; box-shadow: 0 8px 18px rgba(79,70,229,.25); }
+.stButton > button[kind="primary"]:hover, [data-testid="stFormSubmitButton"] > button:hover { opacity: .92; transform: translateY(-1px); }
+.stButton > button[kind="secondary"], .stDownloadButton > button { border-radius: 999px; font-weight: 500; border-color: #e4e4e7; }
+
+.etq { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.etq-violeta { background: #eef2ff; color: #4f46e5; }
+.etq-gris { background: #f4f4f5; color: #52525b; }
+.etq-cielo { background: #e0f2fe; color: #0369a1; }
+.etq-menta { background: #eef2ff; color: #3730a3; }
+.etq-naranja { background: #ffedd5; color: #c2410c; }
+.etq-rosa { background: #ffedd5; color: #c2410c; }
+/* Semáforo de riesgo/clasificación: mismo color para "Alto" y "Abandono", "Medio" y "Matrícula continua", etc. */
+.etq-alto { background: #ffedd5; color: #c2410c; }
+.etq-medio { background: #fef3c7; color: #b45309; }
+.etq-bajo { background: #e0f2fe; color: #0369a1; }
+.etq-revisar { background: #f4f4f5; color: #52525b; }
+
+/* ── 7. Inicio: tarjetas centradas con ola de color ──────────────────────────────────────────── */
+.kpi-ola { text-align: center; position: relative; height: 100%; display: flex; flex-direction: column; }
+.kpi-titulo { font-size: .92rem; font-weight: 500; color: #52525b; }
+.kpi-valor { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-top: .3rem; letter-spacing: -.02em; }
+.kpi-detalle { font-size: .75rem; color: #71717a; margin-top: .2rem; }
+.kpi-ola svg { display: block; width: calc(100% + 2.8rem); height: 46px; margin: auto -1.4rem -1.3rem; }
+
+/* ── 8. Inicio: barras de composición y alertas prioritarias ─────────────────────────────────── */
+.barra { margin: 1.1rem 0; }
+.barra-cab { display: flex; justify-content: space-between; font-size: .86rem; color: #18181b; }
+.barra-cab b { font-weight: 600; }
+.barra-fondo { height: 8px; background: #f0f1f5; border-radius: 99px; margin: .4rem 0 .2rem; overflow: hidden; }
+.barra-fondo div { height: 100%; border-radius: 99px; }
+.barra small { color: #71717a; font-size: .72rem; }
+
+.alerta { padding: .7rem 0; border-bottom: 1px solid #f0f1f5; }
+.alerta:last-child { border-bottom: none; }
+.alerta-cab { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; }
+.alerta-cab b { color: #18181b; font-weight: 600; }
+.alerta-cab span { background: #ffedd5; color: #c2410c; font-weight: 600; font-size: .72rem; padding: .12rem .55rem; border-radius: 999px; }
+.alerta-carrera { font-size: .75rem; color: #4f46e5; margin-top: .12rem; }
+.alerta-texto { font-size: .74rem; color: #71717a; line-height: 1.4; margin-top: .12rem; }
+.centrado { text-align: center; font-size: .8rem; color: #52525b; margin-top: -.4rem; }
+
+/* ── 9. Ventana "Procesar archivos" y Evaluar alumno ─────────────────────────────────────────── */
+.archivo { display: flex; justify-content: space-between; align-items: center; padding: .6rem .8rem; border-radius: .75rem;
+           background: #f4f5f8; margin-bottom: .45rem; font-size: .85rem; color: #18181b; }
+.archivo small { color: #71717a; }
+.exito { display: flex; gap: .8rem; align-items: center; background: #eef2ff; border-radius: .9rem; padding: .95rem 1.1rem; color: #3730a3; margin: .6rem 0; }
+.exito b { font-size: 1rem; }
+.lista-proceso { margin: .5rem 0; }
+.item-lista { font-size: .85rem; color: #18181b; padding: .22rem 0; }
+[data-testid="stFileUploaderDropzone"] { border: 2px dashed #c7d2fe; background: #f4f5f8; border-radius: .9rem; }
+.regla { border-left: 3px solid #4f46e5; background: #f4f5f8; padding: .6rem .85rem; border-radius: .5rem; margin-bottom: .5rem; font-size: .85rem; color: #18181b; }
+.regla b { color: #4f46e5; margin-right: .3rem; }
+
+/* ── 10. Login: fondo degradado (como el header) y formulario en tarjeta blanca flotando encima ── */
+/* El degradado del fondo va en una regla aparte inyectada solo por pantalla_login() (ver app.py), */
+/* porque debe desaparecer apenas se inicia sesión y el resto del sistema vuelve a su fondo gris claro. */
+.marca-logo { width: 38px; height: 38px; border-radius: .75rem; display: flex; align-items: center; justify-content: center;
+              background: #fff; color: #4f46e5; font-size: 1.2rem; box-shadow: 0 8px 18px rgba(15,23,42,.25); }
+.login-cabecera { text-align: center; margin: 3.5rem 0 1.8rem; }
+.login-cabecera .marca-logo { width: 64px; height: 64px; font-size: 2rem; margin: 0 auto .9rem; border-radius: 1.1rem; }
+.login-cabecera h2 { color: #fff; font-size: 1.7rem; margin: 0; font-weight: 700; letter-spacing: -.02em;
+                     text-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.login-cabecera p { color: rgba(255,255,255,.85); margin: .3rem 0 0; font-size: .95rem; }
+[data-testid="stForm"] { background: #fff; border: 1px solid #eceef3; border-radius: 1.25rem; box-shadow: 0 20px 48px rgba(15,23,42,.35); padding: 1.8rem; }
+
+/* ── 11. Análisis: "¿Y si esperamos al 2º semestre?" (dos tarjetas y la diferencia en medio) ─── */
+.comparar { display: flex; align-items: stretch; gap: .8rem; margin-top: .9rem; }
+.comparar .lado { flex: 1; border-radius: 1rem; padding: 1rem 1.1rem; text-align: center; }
+.comparar .hoy { background: linear-gradient(120deg, #4f46e5, #7c3aed); color: #fff; box-shadow: 0 10px 22px rgba(79,70,229,.28); }
+.comparar .despues { background: linear-gradient(120deg, #e0f2fe, #f0f9ff); color: #0369a1; border: 1px solid #bae6fd; }
+.comparar small { display: block; font-size: .76rem; opacity: .85; }
+.comparar b { display: block; font-size: 2.3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: .15rem 0; }
+.comparar .despues b { color: #0284c7; }
+.comparar span { font-size: .74rem; opacity: .85; }
+.comparar .diferencia { align-self: center; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: .78rem;
+                        padding: .35rem .7rem; border-radius: 999px; white-space: nowrap; }
+
+/* ── 12. Análisis: tabla "Acierto por clase" ─────────────────────────────────────────────────── */
+.insignia { display: inline-block; margin-left: .5rem; background: #eef2ff; color: #4338ca; font-size: .74rem; font-weight: 600;
+            padding: .15rem .6rem; border-radius: 999px; vertical-align: middle; }
+table.reporte { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: .7rem; font-size: .85rem; }
+table.reporte th { text-align: left; font-size: .7rem; font-weight: 600; color: #8b8b94; text-transform: uppercase; letter-spacing: .04em;
+                   padding: 0 .6rem .55rem; border-bottom: 1px solid #eceef3; }
+table.reporte td { padding: .6rem; border-bottom: 1px solid #f2f3f7; color: #18181b; vertical-align: middle; }
+table.reporte td b { font-weight: 600; }
+table.reporte .num { text-align: right; color: #52525b; }
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+table.reporte .mini { height: 5px; background: #f0f1f5; border-radius: 99px; margin-top: .3rem; max-width: 110px; overflow: hidden; }
+table.reporte .mini div { height: 100%; border-radius: 99px; }
+table.reporte tr.resumen td { background: #f7f8fb; color: #52525b; border-bottom: 1px solid #fff; }
+table.reporte tr.resumen td:first-child { border-radius: .6rem 0 0 .6rem; }
+table.reporte tr.resumen td:last-child { border-radius: 0 .6rem .6rem 0; }
+
+/* ── 13. Análisis: ranking de factores ("¿Qué influye más?") ─────────────────────────────────── */
+.ranking { display: flex; flex-direction: column; gap: .75rem; }
+.rk-fila { display: flex; align-items: center; gap: .8rem; }
+.rk-num { width: 28px; height: 28px; border-radius: .55rem; color: #fff; font-weight: 700; font-size: .8rem;
+          display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rk-cuerpo { flex: 1; min-width: 0; }
+.rk-cab { display: flex; justify-content: space-between; font-size: .86rem; color: #18181b; }
+.rk-cab b { font-weight: 700; }
+.rk-barra { height: 7px; background: #f0f1f5; border-radius: 99px; margin-top: .3rem; overflow: hidden; }
+.rk-barra div { height: 100%; border-radius: 99px; }
+.rk-der { display: flex; align-items: center; gap: .55rem; }
+.prio { font-style: normal; font-size: .68rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; }
+.prio.alta { background: #ffedd5; color: #c2410c; }
+.prio.media { background: #fef3c7; color: #b45309; }
+.prio.baja { background: #f1f5f9; color: #64748b; }
+
+/* ── 14. Tablas de registros (Inicio, Carreras): filas con zebra y resaltado al pasar el mouse ── */
+table.reporte tbody tr:not(.resumen):hover td { background: #f8f8fc; }
+table.reporte td.celda-id { font-weight: 600; color: #4f46e5; }
+table.reporte td.celda-sub { color: #71717a; font-size: .78rem; }
+table.reporte .stack { display: flex; width: 150px; height: 9px; border-radius: 99px; overflow: hidden; background: #f0f1f5; }
+table.reporte .stack span { height: 100%; }
+table.reporte .buscador { margin-bottom: 1rem; }
+
+/* ── 15. Listas de archivos y de usuarios (Datos, Usuarios): fila con ícono/avatar + acción ───── */
+.fila-lista { display: flex; align-items: center; gap: .9rem; padding: .75rem .4rem; border-bottom: 1px solid #f0f1f5; }
+.fila-lista:last-child { border-bottom: none; }
+.fila-icono { width: 38px; height: 38px; border-radius: .7rem; background: #eef2ff; color: #4f46e5; flex-shrink: 0;
+              display: flex; align-items: center; justify-content: center; }
+.fila-icono svg { width: 18px; height: 18px; }
+.fila-cuerpo { flex: 1; min-width: 0; }
+.fila-titulo { font-size: .88rem; font-weight: 600; color: #18181b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-sub { font-size: .76rem; color: #71717a; margin-top: .05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-pendiente .fila-icono { background: #f4f4f5; color: #a1a1aa; }
+.fila-pendiente .fila-titulo { color: #a1a1aa; }
+
